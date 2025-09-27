@@ -1,0 +1,18 @@
+rain-check/
+├── public/
+│   ├── css/
+│   │   └── style.css
+│   └── images/
+├── views/
+│   ├── partials/
+│   │   ├── header.ejs
+│   │   ├── footer.ejs
+│   │   └── weather-icon.ejs
+│   ├── index.ejs
+│   └── result.ejs
+│   ├── index.ejs
+│   └── result.ejs
+├── .gitignore
+├── package.json
+├── README.md
+└── server.js

@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Rain Check - Home' }) %>
+
+    <main class="main-content">
+      <form action="/check-rain" method="POST" class="form-container">
+        <input 
+          type="text" 
+          name="location" 
+          class="input-field"
+          placeholder="Enter city name, e.g. London" 
+          required
+        >
+        <button type="submit" class="btn">
+          <span class="btn-icon">🌧️</span>
+          Check Rain Forecast
+        </button>
+        <a href="/" class="btn btn-secondary">
+          <span class="btn-icon">←</span>
+          Check Another Location
+        </a>
+      </form>
+    </main>
+
+<%- include('partials/footer') %>

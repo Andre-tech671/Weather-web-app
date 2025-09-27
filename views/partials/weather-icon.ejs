@@ -1,0 +1,10 @@
+<% function getWeatherIcon(condition) { 
+  const conditions = condition.toLowerCase();
+  if (conditions.includes('rain')) return '🌧️';
+  if (conditions.includes('sun') || conditions.includes('clear')) return '☀️';
+  if (conditions.includes('cloud')) return '☁️';
+  if (conditions.includes('snow')) return '❄️';
+  if (conditions.includes('thunder') || conditions.includes('storm')) return '⛈️';
+  return '🌈';
+} %>
+<span class="weather-icon"><%= getWeatherIcon(weatherCondition) %></span>

@@ -1,0 +1,35 @@
+<%- include('partials/header', { title: `Rain Check - ${location || 'Results'}` }) %>
+
+    <main class="main-content">
+      <% if (error) { %>
+        <div class="error">
+          <h2>Error</h2>
+          <p><%= error %></p>
+          <a href="/">Try again</a>
+        </div>
+      <% } else { %>
+        <h2>Rain Forecast for <%= location %></h2>
+        
+        <div class="result <%= willRain ? 'rain' : 'no-rain' %>">
+          <%- include('partials/weather-icon', { weatherCondition: willRain ? 'Rain' : 'Clear' }) %>
+          <p><%= willRain ? '☔ Yes, it will rain tomorrow!' : '☀️ No rain expected tomorrow!' %></p>
+        </div>
+        
+        <h3>Tomorrow's Forecast</h3>
+        <div class="forecast-container">
+          <% forecasts.forEach(forecast => { %>
+            <div class="forecast">
+              <p><strong>Time:</strong> <%= forecast.dt_txt.split(' ')[1] %></p>
+              <%- include('partials/weather-icon', { weatherCondition: forecast.weather[0].main }) %>
+              <p><%= forecast.weather[0].description %></p>
+              <p><strong>Temp:</strong> <%= forecast.main.temp %>°C</p>
+              <p><strong>Rain:</strong> <%= forecast.rain ? (forecast.rain['3h'] || '0') + 'mm' : '0mm' %></p>
+            </div>
+          <% }); %>
+        </div>
+        
+        <a href="/" class="back-link">Check another location</a>
+      <% } %>
+    </main>
+
+<%- include('partials/footer') %>
